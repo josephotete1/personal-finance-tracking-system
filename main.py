@@ -64,6 +64,31 @@ def add_expense_menu(tracker):
     expense = Expense(name, amount)
     tracker.add_expense(expense)
 
+def show_exppense_menu(tracker):
+    tracker.show_expense()    
+
+
+def search_expense_menu(tracker):
+    name = input("Enter expense name: ")
+    expense = tracker.search_expense(name)
+    if expense is None:
+        print("Expense not found.")
+        return
+    else:
+        print("Expense found.")
+        print(expense.name, expense.amount)
+
+def update_expense_menu(tracker):
+    name = input("Enter expense name: ")
+    expense = tracker.search_expense(name)
+    if expense is None:
+        print("Expense not found.")
+        return
+    else:
+        print(expense.name, expense.amount)
+    amount = int(input("Enter new amount: "))
+    tracker.update_expense(name, amount)
+    print(f"Expense '{expense.name}' updated successfully!")
 
 
 running = True
